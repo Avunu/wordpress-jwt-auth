@@ -55,7 +55,7 @@
 		"oxlint-tsgolint": "^7.0.2009",
 		"typescript": "^7.0.2",
 		"vitest": "^4.1.12",
-		"wrangler": "^4.169.1"
+		"wrangler": "^4.170.0"
 	},
 	"peerDependencies": {
 		"@cloudflare/workers-types": "*"
