@@ -43,19 +43,19 @@
 		"typecheck:dom": "tsc -p test/dom/tsconfig.json --noEmit"
 	},
 	"dependencies": {
-		"jose": "6.3.0",
+		"jose": "6.3.1",
 		"zod": "4.6.7"
 	},
 	"devDependencies": {
 		"@cloudflare/vitest-pool-workers": "^0.23.0",
-		"@cloudflare/workers-types": "^5.20261205.1",
+		"@cloudflare/workers-types": "^5.20261207.1",
 		"jsdom": "^31.0.1",
 		"oxfmt": "^0.82.0",
 		"oxlint": "^1.97.0",
 		"oxlint-tsgolint": "^7.0.2009",
 		"typescript": "^7.0.2",
 		"vitest": "^4.1.12",
-		"wrangler": "^4.171.1"
+		"wrangler": "^4.172.0"
 	},
 	"peerDependencies": {
 		"@cloudflare/workers-types": "*"
