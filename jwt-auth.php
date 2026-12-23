@@ -70,27 +70,47 @@ declare(strict_types=1);
 
 defined('WPINC') || exit;
 
-require_once __DIR__ . '/vendor/autoload.php';
+// Dependencies. The release zip bundles its own vendor/. Under Composer (a Bedrock site, for
+// example) the plugin directory has no vendor/ and the project's autoloader, loaded before
+// WordPress, already provides the classes.
+$jwtAuthAutoload = __DIR__ . '/vendor/autoload.php';
+if (is_file($jwtAuthAutoload)) {
+    require_once $jwtAuthAutoload;
+}
 
-// Self-update from GitHub releases. The built zip attached to each release bundles
-// vendor/, so end users never need Composer.
-require_once __DIR__ . '/vendor/yahnis-elsts/plugin-update-checker/plugin-update-checker.php';
+if (!class_exists(\JwtAuth\Config::class) || !class_exists(\Firebase\JWT\JWT::class)) {
+    add_action('admin_notices', static function (): void {
+        echo '<div class="notice notice-error"><p><strong>JWT Auth:</strong> dependencies are missing, so sign-in is not federated. Install the built release zip, or require <code>avunu/jwt-auth</code> with Composer.</p></div>';
+    });
+    return;
+}
 
-$jwtAuthUpdateChecker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-    'https://github.com/Avunu/wordpress-jwt-auth/',
-    __FILE__,
-    'jwt-auth'
-);
-$jwtAuthVcsApi = $jwtAuthUpdateChecker->getVcsApi();
-// Download the built release asset, not GitHub's source archive (which lacks vendor/). The second
-// argument is PUC's Api::REQUIRE_RELEASE_ASSETS (2): by default PUC falls back to the source archive
-// when the newest release has no matching asset, which happens between publishing a release and
-// attaching its zip. The literal is used because the class sits in a version-specific namespace.
-$jwtAuthVcsApi->enableReleaseAssets('/jwt-auth\.zip$/', 2);
-// This repo also publishes the companion worker under `jwt-auth-worker-v*` tags. Only
-// consider plain version tags (v1.2.3) so those never masquerade as a plugin update. PUC
-// derives the version as ltrim(tag, 'v'), so the filter matches a bare version number.
-$jwtAuthVcsApi->setReleaseVersionFilter('/^\d+\.\d+\.\d+/');
+// Self-update from GitHub releases, for installs of the release zip only: the zip bundles vendor/,
+// so end users never need Composer. A Composer-managed install is updated by Composer, and a site
+// with DISALLOW_FILE_MODS cannot install updates at all, so neither loads the checker.
+if (is_file($jwtAuthAutoload) && wp_is_file_mod_allowed('jwt_auth_update_checker')) {
+    require_once __DIR__ . '/vendor/yahnis-elsts/plugin-update-checker/plugin-update-checker.php';
+
+    // The namespace carries the library's major version, so a major bump of
+    // yahnis-elsts/plugin-update-checker must change this line too: a stale one is a fatal error on
+    // every request. tests/Unit/BootstrapTest.php holds the two together.
+    $jwtAuthUpdateChecker = \YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
+        'https://github.com/Avunu/wordpress-jwt-auth/',
+        __FILE__,
+        'jwt-auth'
+    );
+    $jwtAuthVcsApi = $jwtAuthUpdateChecker->getVcsApi();
+    // Download the built release asset, not GitHub's source archive (which lacks vendor/). The second
+    // argument is PUC's Api::REQUIRE_RELEASE_ASSETS (2): by default PUC falls back to the source archive
+    // when the newest release has no matching asset, which happens between publishing a release and
+    // attaching its zip. The literal is used because the class sits in a version-specific namespace.
+    $jwtAuthVcsApi->enableReleaseAssets('/jwt-auth\.zip$/', 2);
+    // This repo also publishes the companion worker under `jwt-auth-worker-v*` tags. Only
+    // consider plain version tags (v1.2.3) so those never masquerade as a plugin update. PUC
+    // derives the version as ltrim(tag, 'v'), so the filter matches a bare version number.
+    $jwtAuthVcsApi->setReleaseVersionFilter('/^\d+\.\d+\.\d+/');
+}
+unset($jwtAuthAutoload);
 
 use JwtAuth\{AuthMode, Config, ExclusiveLogin, OidcClient, UserManager, Validator, WooCommerce};
 

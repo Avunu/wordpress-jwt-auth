@@ -27,6 +27,17 @@ updates:
       composer:
         patterns: ["*"]
 
+  # PHPStan's stubs and WordPress extension (tests/tools/composer.json).
+  - package-ecosystem: composer
+    directory: /tests/tools
+    schedule:
+      interval: daily
+    commit-message:
+      prefix: chore
+    groups:
+      composer-tools:
+        patterns: ["*"]
+
   # The companion worker package (worker/package.json + worker/package-lock.json).
   - package-ecosystem: npm
     directory: /worker
