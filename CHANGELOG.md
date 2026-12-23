@@ -1,5 +1,26 @@
 # Changelog
 
+## [4.3.0](https://github.com/Avunu/wordpress-jwt-auth/compare/v4.2.2...v4.3.0) (2026-12-23)
+
+
+### Features
+
+* publish the plugin to Packagist as avunu/jwt-auth ([#185](https://github.com/Avunu/wordpress-jwt-auth/issues/185)) ([bee2b06](https://github.com/Avunu/wordpress-jwt-auth/commit/bee2b0630859896cf553be088412700ac253e238))
+
+
+### Miscellaneous Chores
+
+* bump firebase/php-jwt from 7.2.1 to 7.2.2 in the composer group ([#153](https://github.com/Avunu/wordpress-jwt-auth/issues/153)) ([0b3acae](https://github.com/Avunu/wordpress-jwt-auth/commit/0b3acae7e439a5ce3cd8965e50045a53cf49e7eb))
+* bump phpunit/phpunit from 12.5.38 to 13.4.5 in the composer group ([#131](https://github.com/Avunu/wordpress-jwt-auth/issues/131)) ([a70a684](https://github.com/Avunu/wordpress-jwt-auth/commit/a70a68463c4a603f706db30025bc2ac17cdb4f48))
+* bump szepeviktor/phpstan-wordpress ([#174](https://github.com/Avunu/wordpress-jwt-auth/issues/174)) ([2bb799c](https://github.com/Avunu/wordpress-jwt-auth/commit/2bb799c7f7702ac228f6fc2cc3f059ba22b901a8))
+* bump the composer group across 1 directory with 2 updates ([#172](https://github.com/Avunu/wordpress-jwt-auth/issues/172)) ([844f998](https://github.com/Avunu/wordpress-jwt-auth/commit/844f998f74c566973835ab8c4d0d6b32481b87ed))
+* bump the composer group across 1 directory with 2 updates ([#176](https://github.com/Avunu/wordpress-jwt-auth/issues/176)) ([a357150](https://github.com/Avunu/wordpress-jwt-auth/commit/a35715050e0b5b3c9e52d09d97248091c3d64a49))
+* bump the composer group with 2 updates ([#139](https://github.com/Avunu/wordpress-jwt-auth/issues/139)) ([b2e5320](https://github.com/Avunu/wordpress-jwt-auth/commit/b2e5320a0fd1aa370854078b7d00c1df31fd019c))
+* bump the composer group with 2 updates ([#142](https://github.com/Avunu/wordpress-jwt-auth/issues/142)) ([4e8d0e1](https://github.com/Avunu/wordpress-jwt-auth/commit/4e8d0e1058f13c413355885f386b66e47a4ef187))
+* bump the composer group with 2 updates ([#149](https://github.com/Avunu/wordpress-jwt-auth/issues/149)) ([7fba89a](https://github.com/Avunu/wordpress-jwt-auth/commit/7fba89af79ee1d129bd0761edfcf3dd49506b06e))
+* bump the composer group with 2 updates ([#156](https://github.com/Avunu/wordpress-jwt-auth/issues/156)) ([1ffbaa7](https://github.com/Avunu/wordpress-jwt-auth/commit/1ffbaa7c1c8aa2de400bebe0339885f954973861))
+* bump the composer group with 2 updates ([#182](https://github.com/Avunu/wordpress-jwt-auth/issues/182)) ([0c283f8](https://github.com/Avunu/wordpress-jwt-auth/commit/0c283f848edc6823baa7d6be7aea253bc1dea0fe))
+
 ## [4.2.2](https://github.com/Avunu/wordpress-jwt-auth/compare/v4.2.1...v4.2.2) (2026-10-09)
 
 
