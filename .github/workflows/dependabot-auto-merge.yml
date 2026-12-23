@@ -3,7 +3,7 @@ name: Dependabot auto-merge
 # Enables auto-merge on every Dependabot PR. GitHub then merges it once the branch is
 # mergeable and all *required* status checks pass — so protect `main` with the Check
 # workflow to gate merges on green CI. Nothing is published on merge: release-please still
-# gates production releases (dep bumps are `chore`, so they never trigger a release alone).
+# gates production releases (a `fix(deps)` bump only opens or updates its release PR).
 #
 # Requires (one-time, in repo settings):
 #   • Settings → General → Pull Requests → "Allow auto-merge"

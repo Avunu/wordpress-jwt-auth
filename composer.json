@@ -1,22 +1,31 @@
 {
-    "name": "wordpress/jwt-auth",
+    "name": "avunu/jwt-auth",
     "description": "OIDC / proxy JWT authentication for WordPress, configured via wp-config.php",
+    "keywords": [
+        "wordpress",
+        "wordpress-plugin",
+        "oidc",
+        "jwt",
+        "sso"
+    ],
+    "homepage": "https://github.com/Avunu/wordpress-jwt-auth",
     "type": "wordpress-plugin",
-    "version": "4.2.2",
+    "version": "4.3.0",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Avunu LLC",
+            "email": "mail@avu.nu"
+        }
+    ],
     "require": {
         "php": ">=8.4",
+        "composer/installers": "^2.3",
         "firebase/php-jwt": "^7.1",
         "yahnis-elsts/plugin-update-checker": "^6.0"
     },
     "require-dev": {
-        "php-stubs/woocommerce-stubs": "^11.0",
-        "php-stubs/wordpress-stubs": "^7.1",
-        "phpunit/phpunit": "^13",
-        "szepeviktor/phpstan-wordpress": "^2.0"
-    },
-    "replace": {
-        "phpstan/phpstan": "*"
+        "phpunit/phpunit": "^13"
     },
     "autoload": {
         "psr-4": {
@@ -30,10 +39,13 @@
     },
     "config": {
         "optimize-autoloader": true,
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "composer/installers": true
+        }
     },
     "scripts": {
-        "phpstan": "phpstan analyse --memory-limit=2G",
+        "phpstan": "phpstan analyse --autoload-file=tests/tools/vendor/autoload.php --memory-limit=2G",
         "test": "phpunit",
         "check": [
             "@phpstan",

@@ -1,7 +1,7 @@
 # Git hooks for prek (https://prek.j178.dev), a drop-in for pre-commit that reads this file
 # unchanged. `prek install` sets up both stages. Nothing here needs nix: the local hooks run
 # package.json scripts (after `npm ci` in the root and in worker/) or a pinned PHPStan (after
-# `composer install`, see README).
+# `composer install` in the root and in tests/tools, see README).
 #
 # Every check runs at pre-push over the whole tree, not over the staged files only.
 default_install_hook_types: [pre-commit, pre-push]
@@ -29,14 +29,15 @@ repos:
         files: ^worker/.*\.(ts|json|jsonc)$
         stages: [pre-push]
 
-  # PHPStan is not in composer.lock: the root package `replace`s phpstan/phpstan so that nix can
-  # supply it. This hook pins the version nixpkgs supplies to the flake (2.2.16) instead. It needs
-  # PHP 8.4 on PATH the first time prek creates the hook environment (prek records that PHP).
+  # PHPStan is in neither composer.lock: tests/tools/composer.json `replace`s phpstan/phpstan so that
+  # nix can supply it. The autoload file loads the WordPress extension's rule classes, as in
+  # `composer phpstan`. This hook pins the version nixpkgs supplies to the flake (2.2.16) instead. It
+  # needs PHP 8.4 on PATH the first time prek creates the hook environment (prek records that PHP).
   - repo: local
     hooks:
       - id: phpstan
         name: phpstan (level 8, WordPress-aware)
-        entry: phpstan analyse --memory-limit=2G
+        entry: phpstan analyse --autoload-file=tests/tools/vendor/autoload.php --memory-limit=2G
         language: php
         additional_dependencies: ["phpstan/phpstan:2.2.16"]
         pass_filenames: false

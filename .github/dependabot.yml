@@ -31,6 +31,20 @@ updates:
       composer:
         patterns: ["*"]
 
+  # PHPStan's stubs and WordPress extension (tests/tools/composer.json). Nothing here ships in the
+  # plugin, so these keep the `chore` type and never cause a release.
+  - package-ecosystem: composer
+    directory: /tests/tools
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+    groups:
+      composer-tools:
+        patterns: ["*"]
+
   # The companion worker package (worker/package.json + worker/package-lock.json).
   - package-ecosystem: npm
     directory: /worker
