@@ -1,0 +1,18 @@
+{
+    "name": "avunu/jwt-auth-tools",
+    "description": "Static-analysis inputs for jwt-auth (WordPress and WooCommerce stubs, the PHPStan WordPress extension). Deliberately separate from the plugin's composer.json: that file is published to Packagist, and the \"replace\" of phpstan/phpstan below (the PHPStan binary comes from nixpkgs, and composition-c4 cannot fetch the dist-only phpstan/phpstan package) would otherwise leak into every site that installs the plugin.",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4",
+        "php-stubs/woocommerce-stubs": "^11.0",
+        "php-stubs/wordpress-stubs": "^7.1",
+        "szepeviktor/phpstan-wordpress": "^2.0"
+    },
+    "replace": {
+        "phpstan/phpstan": "*"
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    }
+}

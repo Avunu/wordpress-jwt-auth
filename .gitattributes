@@ -1,0 +1,25 @@
+# Kept out of the archive Packagist installs (GitHub's zipball of the tag):
+# a Composer install gets the plugin itself, not its development tooling or
+# the companion worker, which is published to GitHub Packages.
+/.envrc export-ignore
+/.github export-ignore
+/.oxfmtrc.json export-ignore
+/.oxlintrc.json export-ignore
+/.oxlintrc.typecheck.json export-ignore
+/.release-please export-ignore
+/assets export-ignore
+/docs export-ignore
+/flake.lock export-ignore
+/flake.nix export-ignore
+/package-lock.json export-ignore
+/package.json export-ignore
+/phpstan-bootstrap.php export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+/rolldown.config.ts export-ignore
+/tests export-ignore
+/tsconfig.json export-ignore
+/tsconfig.node.json export-ignore
+/types export-ignore
+/vitest.config.ts export-ignore
+/worker export-ignore

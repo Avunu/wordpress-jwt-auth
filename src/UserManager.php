@@ -113,6 +113,8 @@ final class UserManager
      * administrator plainly meant — the next sign-in has to match the new address, and re-keys.
      *
      * Providers with opaque subjects are unaffected: they simply re-key on the next sign-in too.
+     *
+     * @param int<1, max> $userId WordPress passes the ID of the user it has just updated.
      */
     public static function forgetSubOnEmailChange(int $userId, mixed $oldUserData): void
     {

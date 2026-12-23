@@ -61,6 +61,42 @@
         };
 
         # -------------------------------------------------------------- #
+        # PHPStan's inputs (WordPress / WooCommerce stubs and the         #
+        # phpstan-wordpress extension). Their own Composer project: the   #
+        # plugin's composer.json is published to Packagist, and the       #
+        # `replace` of phpstan/phpstan they need would leak into every    #
+        # site that installs the plugin.                                  #
+        # -------------------------------------------------------------- #
+        phpstanTools = stdenvNoCC.mkDerivation {
+          pname = "${pname}-phpstan-tools";
+          inherit version;
+          src = ./tests/tools;
+
+          composerDeps = pkgs.c4.fetchComposerDeps {
+            lockFile = ./tests/tools/composer.lock;
+          };
+
+          nativeBuildInputs = [
+            php
+            php.packages.composer
+            pkgs.c4.composerSetupHook
+          ];
+
+          buildPhase = ''
+            runHook preBuild
+            composer --no-ansi install --no-interaction
+            runHook postBuild
+          '';
+
+          installPhase = ''
+            runHook preInstall
+            mkdir -p $out
+            cp -rL vendor $out/
+            runHook postInstall
+          '';
+        };
+
+        # -------------------------------------------------------------- #
         # Browser asset dependencies                                     #
         # importNpmLock reads package-lock.json directly, so there is no #
         # npmDepsHash to bump by hand on every dependency change.        #
@@ -192,11 +228,11 @@
 
         # ------------------------------------------------------------------ #
         # nix flake check — PHPStan type checking (level 8, WordPress-aware). #
-        # Runs offline: composerDeps carries the dev packages (WordPress /    #
-        # WooCommerce stubs + phpstan-wordpress) from composer.lock. The      #
-        # PHPStan binary comes from nixpkgs: Packagist ships phpstan/phpstan  #
-        # dist-only (phar), which composition-c4 cannot fetch, so composer.json#
-        # `replace`s it and nix provides the executable.                      #
+        # Runs offline: phpstanTools holds the WordPress / WooCommerce stubs  #
+        # and phpstan-wordpress from tests/tools/composer.lock. The PHPStan   #
+        # binary comes from nixpkgs: Packagist ships phpstan/phpstan dist-only#
+        # (phar), which composition-c4 cannot fetch, so                       #
+        # tests/tools/composer.json `replace`s it and nix provides it.        #
         # ------------------------------------------------------------------ #
         checks.phpstan = stdenvNoCC.mkDerivation {
           name = "${pname}-phpstan-${version}";
@@ -212,7 +248,11 @@
           buildPhase = ''
             runHook preBuild
             composer --no-ansi install --no-interaction
-            phpstan analyse --no-progress --no-ansi --memory-limit=2G
+            cp -rL ${phpstanTools}/vendor tests/tools/vendor
+            # --autoload-file loads the WordPress extension's rule classes
+            # before PHPStan builds its container.
+            phpstan analyse --no-progress --no-ansi --memory-limit=2G \
+              --autoload-file=tests/tools/vendor/autoload.php
             runHook postBuild
           '';
 

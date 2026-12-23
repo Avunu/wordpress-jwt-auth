@@ -32,6 +32,14 @@ Supports two modes:
 
 The release zip bundles all Composer dependencies, so there is no separate `composer install` step. Once installed, the plugin checks GitHub for new releases and offers one-click updates through the normal WordPress Plugins screen.
 
+### With Composer (Bedrock)
+
+```bash
+composer require avunu/jwt-auth
+```
+
+The package has type `wordpress-plugin`, so `composer/installers` puts it in the plugins directory (`web/app/plugins/jwt-auth` on Bedrock), and its dependencies load through the project's autoloader. Composer updates it: under Composer, and on any site with `DISALLOW_FILE_MODS`, the GitHub self-updater is not loaded. The package is built from the git tag, which does not contain the compiled browser asset (`build/`). The sign-in buttons are rendered by PHP and do not need it; only the WooCommerce fallback for login forms added to the page after it loads does. Use the release zip where a theme needs that.
+
 ### From source (development)
 
 ```bash
@@ -275,6 +283,7 @@ Under [exclusive mode](#exclusive-mode) the same two injectors do the same two j
 ```bash
 nix develop            # PHP 8.4 with the required extensions, Composer, PHPStan, Node
 composer install
+composer install --working-dir=tests/tools   # PHPStan stubs + WordPress extension
 composer test          # PHPUnit
 composer phpstan       # static analysis, level 8, WordPress-aware
 composer check         # both
