@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.3.1](https://github.com/Avunu/wordpress-jwt-auth/compare/v4.3.0...v4.3.1) (2026-12-23)
+
+
+### Miscellaneous Chores
+
+* **tooling:** prek hooks, Dependabot coverage and action lockfile ([#155](https://github.com/Avunu/wordpress-jwt-auth/issues/155)) ([4a7cbdf](https://github.com/Avunu/wordpress-jwt-auth/commit/4a7cbdfb07c4677c381996812369fb681cd384b0))
+
 ## [4.3.0](https://github.com/Avunu/wordpress-jwt-auth/compare/v4.2.2...v4.3.0) (2026-12-23)
 
 
