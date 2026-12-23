@@ -41,7 +41,7 @@ describe("loadConfig — provider", () => {
 
 	it(String.raw`normalises a \n-escaped PEM to real newlines`, () => {
 		const { provider } = load({
-			SIGNING_KEY: "-----BEGIN PRIVATE KEY-----\\nMIIabc\\n-----END PRIVATE KEY-----",
+			SIGNING_KEY: String.raw`-----BEGIN PRIVATE KEY-----\nMIIabc\n-----END PRIVATE KEY-----`,
 		});
 		expect(provider.signingKeyPem).toContain("\n");
 		expect(provider.signingKeyPem).not.toContain(String.raw`\n`);
