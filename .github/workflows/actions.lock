@@ -11,7 +11,7 @@ workflows:
         - 'browser-actions/setup-chrome@v2.2.0'
         - 'determinatesystems/nix-installer-action@v23'
         - 'dorny/paths-filter@v4.0.3'
-        - 'shivammathur/setup-php@2.40.0'
+        - 'shivammathur/setup-php@2.41.0'
     '.github/workflows/dependabot-auto-merge.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/docs.yml': []
@@ -19,7 +19,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'determinatesystems/nix-installer-action@v23'
-        - 'googleapis/release-please-action@v5.0.3'
+        - 'googleapis/release-please-action@v5.0.4'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -51,13 +51,13 @@ dependencies:
         commit: 'sha1-ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d'
         owner_id: 1588572
         repo_id: 265601040
-    'googleapis/release-please-action@v5.0.3':
-        ref: 'v5.0.3'
-        commit: 'sha1-551209b7dd10cb61b2fbcdce28aa097d1e689759'
+    'googleapis/release-please-action@v5.0.4':
+        ref: 'v5.0.4'
+        commit: 'sha1-27f1e904f8f8f51ba798e71484ab92895a74d0dc'
         owner_id: 16785467
         repo_id: 262236530
-    'shivammathur/setup-php@2.40.0':
-        ref: '2.40.0'
-        commit: 'sha1-eb7c497e18156a6bbabfef1d3a82760b9eda3962'
+    'shivammathur/setup-php@2.41.0':
+        ref: '2.41.0'
+        commit: 'sha1-c91f2a269170e088f7ac26baf75b2ed61772ce8a'
         owner_id: 1571086
         repo_id: 206578964

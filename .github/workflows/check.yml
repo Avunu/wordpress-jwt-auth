@@ -121,7 +121,7 @@ jobs:
 
       # setup-php needs sudo/apt, so it runs on GitHub-hosted runners only; the self-hosted
       # NixOS runner takes PHP 8.4 and Composer from the flake's nixpkgs.
-      - uses: shivammathur/setup-php@2.40.0
+      - uses: shivammathur/setup-php@2.41.0
         if: runner.environment == 'github-hosted'
         with:
           php-version: "8.4"
