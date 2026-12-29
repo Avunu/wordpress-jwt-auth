@@ -2,7 +2,7 @@ version: 2
 
 # Keeps every ecosystem in this repo up to date. Updates land on `main` automatically
 # (see .github/workflows/dependabot-auto-merge.yml); release-please remains the gate for
-# actually cutting a plugin/worker release. Dep bumps use the `fix(deps)` type, so each merged
+# actually cutting a plugin release. Dep bumps use the `fix(deps)` type, so each merged
 # bump ships as a patch release.
 updates:
   # GitHub Actions used by the workflows.
@@ -44,21 +44,3 @@ updates:
     groups:
       composer-tools:
         patterns: ["*"]
-
-  # The companion worker package (worker/package.json + worker/package-lock.json).
-  - package-ecosystem: npm
-    directory: /worker
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 7
-    commit-message:
-      prefix: fix(deps)
-    groups:
-      npm:
-        patterns: ["*"]
-    ignore:
-      # @cloudflare/vitest-pool-workers peers on vitest ^4; a major bump breaks `npm ci`.
-      # Drop this once pool-workers supports the next vitest major.
-      - dependency-name: vitest
-        update-types: ["version-update:semver-major"]

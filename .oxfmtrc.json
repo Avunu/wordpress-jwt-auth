@@ -12,8 +12,7 @@
 		"composer.lock",
 		"node_modules",
 		"package-lock.json",
-		"vendor",
-		"worker"
+		"vendor"
 	],
 	"jsdoc": true,
 	"useTabs": true

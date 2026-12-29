@@ -1,6 +1,5 @@
 # Kept out of the archive Packagist installs (GitHub's zipball of the tag):
-# a Composer install gets the plugin itself, not its development tooling or
-# the companion worker, which is published to GitHub Packages.
+# a Composer install gets the plugin itself, not its development tooling.
 /.envrc export-ignore
 /.github export-ignore
 /.oxfmtrc.json export-ignore
@@ -22,4 +21,3 @@
 /tsconfig.node.json export-ignore
 /types export-ignore
 /vitest.config.ts export-ignore
-/worker export-ignore

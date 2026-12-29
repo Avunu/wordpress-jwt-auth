@@ -1,16 +1,15 @@
 name: Check
 
 # Quality gates on every push and pull request (so Dependabot PRs are gated before
-# auto-merge). Four jobs, each run only when something it actually inspects changed:
-#   • worker  — the worker package's OXC/TypeScript gate (oxfmt + oxlint + type-aware + tsc) + tests
-#   • assets  — the browser bundle's identical gate, plus jsdom and wp-playground tests
+# auto-merge). Three jobs, each run only when something it actually inspects changed:
+#   • assets  — the browser bundle's OXC/TypeScript gate (oxfmt + oxlint + type-aware + tsc),
+#     plus jsdom and wp-playground tests
 #   • phpstan — PHP static analysis (level 8, WordPress-aware) via the flake's checks.phpstan
 #   • phpunit — the plugin's test suite via the flake's checks.phpunit
 # The release build (release.yml) is separate.
 #
-# `assets` runs on a plain runner rather than through the flake, matching how `worker` is gated:
-# the TypeScript toolchain needs node_modules, which the read-only `nix flake check` sandbox has no
-# way to populate. Nix still *builds* the bundle (packages.default runs `npm run build` via
+# `assets` runs on a plain runner rather than through the flake: the TypeScript toolchain needs
+# node_modules, which the read-only `nix flake check` sandbox has no way to populate. Nix still *builds* the bundle (packages.default runs `npm run build` via
 # importNpmLock) — it just does not lint it.
 #
 # Filtering happens per *job*, via a `changes` job the others depend on, rather than with
@@ -28,7 +27,6 @@ jobs:
   changes:
     runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","nixos"]') }}
     outputs:
-      worker: ${{ steps.filter.outputs.worker }}
       assets: ${{ steps.filter.outputs.assets }}
       php: ${{ steps.filter.outputs.php }}
     steps:
@@ -44,9 +42,6 @@ jobs:
           # Each list is what that job reads, nothing more. This workflow appears in both so a
           # change to CI still validates itself against everything it gates.
           filters: |
-            worker:
-              - 'worker/**'
-              - '.github/workflows/check.yml'
             assets:
               - 'assets/**'
               - 'types/**'
@@ -79,28 +74,6 @@ jobs:
               - 'flake.nix'
               - 'flake.lock'
               - '.github/workflows/check.yml'
-
-  worker:
-    needs: changes
-    if: ${{ needs.changes.outputs.worker == 'true' }}
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","nixos"]') }}
-    defaults:
-      run:
-        working-directory: worker
-    steps:
-      - uses: actions/checkout@v7.0.1
-
-      - uses: actions/setup-node@v7.2.0
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: worker/package-lock.json
-
-      - run: npm ci
-
-      - run: npm run check
-
-      - run: npm test
 
   assets:
     needs: changes

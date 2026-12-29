@@ -1,6 +1,6 @@
 # Git hooks for prek (https://prek.j178.dev), a drop-in for pre-commit that reads this file
 # unchanged. `prek install` sets up both stages. Nothing here needs nix: the local hooks run
-# package.json scripts (after `npm ci` in the root and in worker/) or a pinned PHPStan (after
+# package.json scripts (after `npm ci`) or a pinned PHPStan (after
 # `composer install` in the root and in tests/tools, see README).
 #
 # Every check runs at pre-push over the whole tree, not over the staged files only.
@@ -9,7 +9,7 @@ default_install_hook_types: [pre-commit, pre-push]
 repos:
   # Formatter and linter over the whole tree, through the package.json `check` scripts that CI runs:
   # oxfmt --check, oxlint, type-aware oxlint and tsc. Each chain is one hook, so no tool runs twice.
-  # The worker chain also runs its integration and DOM typechecks. The tools come from each
+  # The tools come from
   # package-lock.json, and every check is read-only.
   - repo: local
     hooks:
@@ -19,14 +19,6 @@ repos:
         language: system
         pass_filenames: false
         files: ^(assets|types|tests/dom)/.*\.ts$|^(rolldown|vitest)\.config\.ts$
-        stages: [pre-push]
-
-      - id: worker-check
-        name: npm --prefix worker run check (oxfmt, oxlint, tsc)
-        entry: npm --prefix worker run check
-        language: system
-        pass_filenames: false
-        files: ^worker/.*\.(ts|json|jsonc)$
         stages: [pre-push]
 
   # PHPStan is in neither composer.lock: tests/tools/composer.json `replace`s phpstan/phpstan so that
