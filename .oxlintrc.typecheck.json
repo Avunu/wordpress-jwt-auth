@@ -13,7 +13,7 @@
 		"style": "off",
 		"suspicious": "off"
 	},
-	"ignorePatterns": ["build", "node_modules", "tests/playground", "vendor", "worker", "**/*.map"],
+	"ignorePatterns": ["build", "node_modules", "tests/playground", "vendor", "**/*.map"],
 	"plugins": ["typescript"],
 	"rules": {
 		"typescript/no-floating-promises": "error",
