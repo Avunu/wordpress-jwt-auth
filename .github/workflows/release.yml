@@ -1,19 +1,11 @@
 name: Release
 
-# Release Please maintains a release PR from Conventional Commits on main. The repo has two
-# independently-versioned packages:
-#   • "."      the PHP plugin      → tag v{version}                → build+attach the Nix zip
-#   • "worker" @avunu/jwt-auth-worker → tag jwt-auth-worker-v{version} → publish to GitHub Packages
-# The root package keeps unprefixed v{version} tags so plugin-update-checker keeps working; the
-# worker carries a component prefix. Root outputs are unprefixed; the worker's are `worker--*`.
+# Release Please maintains a release PR from Conventional Commits on main. Merging it tags
+# v{version}, then the job below builds the Nix zip and attaches it to the release. The companion
+# worker is released from its own repository, Avunu/jwt-auth-worker.
 #
-# Which package owns a commit is decided purely by the paths it touches, never by the commit's
-# scope — `fix(worker):` is a convention, not a routing rule. The root package's path is "." so it
-# would otherwise own every file in the repo, and release-please bumps a patch for *any* commit it
-# owns. Hence `exclude-paths` in .release-please/config.json, and hence release-please's own config
-# and manifest living in .release-please/ rather than at the root: exclusion matches directory
-# prefixes only, so a root-level file such as .release-please-manifest.json could never be excluded
-# and every worker release would drag the plugin along with it.
+# release-please's config and manifest live in .release-please/, which `exclude-paths` keeps, with
+# .github/, from causing a release: exclusion matches directory prefixes only.
 on:
   push:
     branches:
@@ -22,7 +14,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  packages: write
 
 jobs:
   release:
@@ -36,11 +27,11 @@ jobs:
           config-file: .release-please/config.json
           manifest-file: .release-please/manifest.json
 
-      # Checkout once if ANY package released this run.
+      # Only when a release was cut.
       - uses: actions/checkout@v7.0.1
-        if: ${{ steps.release.outputs.releases_created }}
+        if: ${{ steps.release.outputs.release_created }}
 
-      # --- Plugin (root package): build the Nix zip + attach to its v{version} release ------
+      # Build the Nix zip and attach it to the release.
       - uses: DeterminateSystems/nix-installer-action@v23
         if: ${{ steps.release.outputs.release_created && runner.environment == 'github-hosted' }}
 
@@ -55,31 +46,3 @@ jobs:
         run: |
           gh release upload "${{ steps.release.outputs.tag_name }}" \
             result/jwt-auth.zip --clobber
-
-      # --- Worker package: publish @avunu/jwt-auth-worker to GitHub Packages ----------------
-      - name: Setup Node
-        if: ${{ steps.release.outputs['worker--release_created'] }}
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version: 22
-          registry-url: https://npm.pkg.github.com
-          scope: "@avunu"
-
-      - name: Publish @avunu/jwt-auth-worker
-        if: ${{ steps.release.outputs['worker--release_created'] }}
-        working-directory: worker
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          npm ci
-          npm publish
-
-      # The worker ships via npm (GitHub Packages); its GitHub Release is informational.
-      # Mark it a prerelease so it never becomes the repo's "Latest" release — otherwise the
-      # plugin's update checker (which follows /releases/latest) would pick up a worker tag
-      # that has no jwt-auth.zip asset and fall back to the vendor-less source tarball.
-      - name: Keep worker release out of plugin-update-checker's way
-        if: ${{ steps.release.outputs['worker--release_created'] }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release edit "${{ steps.release.outputs['worker--tag_name'] }}" --prerelease --latest=false

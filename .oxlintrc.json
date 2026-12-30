@@ -1,11 +1,8 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
 	// All categories at error; "nursery" stays off (unstable rules). Every "off" below carries its
-	// justification. Mirrors worker/.oxlintrc.json, minus the React/JSX plugins — nothing here
+	// justification. Mirrors .oxlintrc.json in Avunu/jwt-auth-worker, minus the React/JSX plugins — nothing here
 	// renders components; this is a vanilla DOM script.
-	//
-	// `worker` is ignored because that package lints itself with its own config and its own
-	// (Workers-typed, not DOM-typed) program.
 	"categories": {
 		"correctness": "error",
 		"nursery": "off",
@@ -20,7 +17,6 @@
 		"node_modules",
 		"tests/playground",
 		"vendor",
-		"worker",
 		"**/*.map",
 		"**/*.d.ts"
 	],

@@ -105,7 +105,7 @@ if (is_file($jwtAuthAutoload) && wp_is_file_mod_allowed('jwt_auth_update_checker
     // when the newest release has no matching asset, which happens between publishing a release and
     // attaching its zip. The literal is used because the class sits in a version-specific namespace.
     $jwtAuthVcsApi->enableReleaseAssets('/jwt-auth\.zip$/', 2);
-    // This repo also publishes the companion worker under `jwt-auth-worker-v*` tags. Only
+    // This repo published the companion worker under `jwt-auth-worker-v*` tags, which remain. Only
     // consider plain version tags (v1.2.3) so those never masquerade as a plugin update. PUC
     // derives the version as ltrim(tag, 'v'), so the filter matches a bare version number.
     $jwtAuthVcsApi->setReleaseVersionFilter('/^\d+\.\d+\.\d+/');
