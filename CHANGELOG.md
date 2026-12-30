@@ -1,5 +1,20 @@
 # Changelog
 
+## [4.3.1](https://github.com/Avunu/wordpress-jwt-auth/compare/v4.3.0...v4.3.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm group in /worker with 3 updates ([#193](https://github.com/Avunu/wordpress-jwt-auth/issues/193)) ([36b5e28](https://github.com/Avunu/wordpress-jwt-auth/commit/36b5e28a0fb15954f3b7bbd2c3bf1712a7b8bea6))
+* **deps:** bump wrangler in /worker in the npm group ([#191](https://github.com/Avunu/wordpress-jwt-auth/issues/191)) ([8199455](https://github.com/Avunu/wordpress-jwt-auth/commit/81994556c1d326419bf4df05c6f1b147822a0432))
+
+
+### Miscellaneous Chores
+
+* bump php-stubs/woocommerce-stubs ([#196](https://github.com/Avunu/wordpress-jwt-auth/issues/196)) ([17fa684](https://github.com/Avunu/wordpress-jwt-auth/commit/17fa684b62db56cbc6d3251f43c99d34df1e2e19))
+* move the worker to its own repository ([#194](https://github.com/Avunu/wordpress-jwt-auth/issues/194)) ([9fd00f1](https://github.com/Avunu/wordpress-jwt-auth/commit/9fd00f1c188f3ffcdd13de0315b57e1027a55ae2))
+* **tooling:** prek hooks, Dependabot coverage and action lockfile ([#155](https://github.com/Avunu/wordpress-jwt-auth/issues/155)) ([4a7cbdf](https://github.com/Avunu/wordpress-jwt-auth/commit/4a7cbdfb07c4677c381996812369fb681cd384b0))
+
 ## [4.3.0](https://github.com/Avunu/wordpress-jwt-auth/compare/v4.2.2...v4.3.0) (2026-12-23)
 
 
